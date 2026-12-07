@@ -11,13 +11,13 @@
 \pagenumbering{gobble}
 
 % ELŐLAPOK: borító, feladatlap, nyilatkozat, konzultációs napló
-% A borítólap és a feladatlap személyes adatot tartalmaz, ezért nincs a git-tárolóban (D15).
+% A borítólap, a feladatlap és az aláírt nyilatkozat személyes adatot tartalmaz, ezért nincs a git-tárolóban (D15).
 % Overleafben fel kell tölteni őket az includes/ mappába; ha hiányoznak, jelzőoldal kerül a helyükre.
 \IfFileExists{includes/BELSO-BORITOLAP_DM.pdf}{\includepdf[pages=-]{includes/BELSO-BORITOLAP_DM.pdf}}{\hianyzoelolap{BELSO-BORITOLAP\_DM.pdf}}
 \IfFileExists{includes/FELADATLAP.pdf}{\includepdf[pages=-]{includes/FELADATLAP.pdf}}{\hianyzoelolap{FELADATLAP.pdf}}
-\includepdf[pages=-]{includes/HALLGATOI-NYILATKOZAT_DM.pdf}
+\IfFileExists{includes/HALLGATOI_NYILATKOZAT_DM2_signed.pdf}{\includepdf[pages=-]{includes/HALLGATOI_NYILATKOZAT_DM2_signed.pdf}}{\hianyzoelolap{HALLGATOI\_NYILATKOZAT\_DM2\_signed.pdf}}
 \includepdf[pages=-]{includes/KONZULTACIOS-NAPLO_DM2_NAPPALI 1.pdf}
-\includepdf[pages=-]{includes/KONZULTACIOS-NAPLO_DM3_NAPPALI 1.pdf}
+%\includepdf[pages=-]{includes/KONZULTACIOS-NAPLO_DM3_NAPPALI 1.pdf}
 
 
 
