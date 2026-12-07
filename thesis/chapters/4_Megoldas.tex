@@ -15,7 +15,7 @@ A választáshoz öt követelményt fogalmaztam meg. A rendszernek tanítóadat 
         \hline
         \textbf{Módszercsalád} & \textbf{Tanítás nélkül} & \textbf{Megismé\-telhető} & \textbf{Környe\-zet} & \textbf{Nem szűr} & \textbf{Követhető indok} \\ \hline
         Súlyosság szerint & igen & igen & nem & igen & igen \\ \hline
-        Többszempontú (\ac{AHP}, fuzzy) & igen & igen & igen & igen & igen, de régi adaton mérve \\ \hline
+        Többszempontú (\ac{AHP}) & igen & igen & igen & igen & igen, de régi adaton mérve \\ \hline
         Környezet és ellenőrzés & igen & igen & igen & nem & igen \\ \hline
         Kockázatalapú pontozás & igen & igen & nem & igen & igen \\ \hline
         Tanuló, származáskövető & nem & részben & részben & igen & nehezen \\ \hline
@@ -87,7 +87,7 @@ Az $i$-edik riasztás végső pontszáma a négy mérőszám súlyozott összege
 \end{equation}
 A súlyozott összeg mellett két érv szól. Egyrészt átlátható: az elemző minden riasztásnál látja, melyik összetevő mennyivel járult hozzá a pontszámhoz. Másrészt egyik összetevő sem tudja egyedül lenullázni a pontszámot, ami a szűrés elkerülésének feltétele. Szorzatos összevonásnál -- amilyet a gyártói megvalósítások kockázati módosítói alkalmaznak -- egy alacsony környezeti érték a riasztás teljes pontszámát elnyomhatná.
 
-A súlyokat páros összehasonlítással (\ac{AHP}) határozom meg~\cite{saaty1990}. A módszerben a szakértő minden szempontpárról megmondja, melyik fontosabb és mennyivel, egy 1-től 9-ig terjedő skálán, ahol az 1 az egyenlő, a 9 a sokkal nagyobb fontosságot jelenti. Az ítéletekből egy négyszer négyes mátrix áll elő, amelynek fő sajátvektora adja a súlyokat. Az ítéletek következetességét a következetességi aránnyal ellenőrzöm:
+A súlyokat páros összehasonlítással (\ac{AHP}) határozom meg~\cite{saaty1990}. A módszerben a szakértő minden szempontpárról megmondja, melyik fontosabb és mennyivel, egy 1-től 9-ig terjedő skálán (\ref{tab:ahp-skala}.~táblázat), ahol az 1 az egyenlő, a 9 a sokkal nagyobb fontosságot jelenti. Az ítéletekből egy négyszer négyes mátrix áll elő, amelynek fő sajátvektora adja a súlyokat. Az ítéletek következetességét a következetességi aránnyal ellenőrzöm:
 \begin{equation}
     CI = \frac{\lambda_{\max} - n}{n - 1}, \qquad CR = \frac{CI}{RI},
     \label{eq:cr}

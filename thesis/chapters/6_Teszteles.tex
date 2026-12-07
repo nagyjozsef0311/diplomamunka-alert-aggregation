@@ -1,4 +1,4 @@
-% 5. fejezet: Tesztkörnyezet, tesztelés és értékelési módszertan
+% 6. fejezet: Tesztkörnyezet, tesztelés és értékelési módszertan
 Ez a fejezet azt mutatja be, hogyan ellenőrzöm a tervezett rendszer helyes működését, és hogyan mérem, mennyit javít a riasztások rangsorán. A rendszert két környezetben vizsgálom: egy nyilvános, felcímkézett riasztás-adathalmazon, amely a szakirodalom eredményeivel való összevetést teszi lehetővé, és egy saját laboratóriumi tesztkörnyezetben, ahol a környezeti információ teljes, és a körülmények szabályozhatók. A fejezet a két környezet leírása után ismerteti a mérés tervét, a program tesztelésének módját, végül azokat a tényezőket, amelyek az eredmények érvényességét korlátozhatják.
 
 \subsection{A nyilvános adathalmaz}\label{sec:aitads}
@@ -16,7 +16,7 @@ A nyilvános adathalmaz két fontos korlátja, hogy riasztásai nem hivatkoznak 
 
 A tesztkörnyezet az AIT-ADS hálózatának szerkezetét követi. A gépek és a hálózati zónák virtuális gépként, a sérülékeny alkalmazások konténerként futnak. A határvédelmi zónában egy WordPress-alapú webkiszolgáló üzemel a wpDiscuz bővítmény sérülékeny, 7.0.4-es változatával, amely hitelesítés nélküli fájlfeltöltést, és ezen keresztül távoli kódfuttatást tesz lehetővé (CVE-2020-24186). A belső hálózatban munkaállomások és egy fájlkiszolgáló működik, gépi érzékelővel. Egy munkaállomáson szándékosan nem fut gépi érzékelő, és a hálózati érzékelő csak a határvédelmi zóna forgalmát látja; így a megfigyeltség gépenként különbözik, és a hatása mérhetővé válik.
 
-A támadásokat előre megírt forgatókönyvek hajtják végre egy külön támadó gépről, és minden lépés kezdetét és végét időbélyeggel naplózzák. Ebből a naplóból készülnek a címkék, amelyek kizárólag az értékeléshez jutnak el, a riasztásfeldolgozó nem látja őket. A jóindulatú háttérforgalmat egy zajgenerátor állítja elő -- webes böngészés, levelezés, fájlműveletek, hibás bejelentkezések --, mert e nélkül szinte minden riasztás támadási lenne, és a rangsorolás nem lenne értelmezhető. A gépnyilvántartást a gépi érzékelő szoftverleltárából töltöm fel, így a laborban a \acs{CVE}-szintű illesztés is vizsgálható. A nyelvi modell ugyanebben a környezetben, helyben fut, és itt mérem a magyarázó agent futásidejét is.
+A támadásokat előre megírt forgatókönyvek hajtják végre egy külön támadó gépről, és minden lépés kezdetét és végét időbélyeggel naplózzák. Ebből a naplóból készülnek a címkék, amelyek kizárólag az értékeléshez jutnak el, a riasztásfeldolgozó nem látja őket. A jóindulatú háttérforgalmat egy zajgenerátor állítja elő -- webes böngészés, levelezés, fájlműveletek, hibás bejelentkezések --, mert e nélkül szinte minden riasztás támadási lenne, és a rangsorolás nem lenne értelmezhető. A gépnyilvántartást a gépi érzékelő szoftverleltárából töltöm fel, így a laborban a \acs{CVE}-szintű illesztés is vizsgálható. A nyelvi modell ugyanebben a környezetben, helyben fut, és itt mérem a magyarázó agent futásidejét is. A két tesztkörnyezetet \az{\ref{tab:kornyezetek}}. táblázat veti össze.
 
 \begin{figure}[H]
     \centering
@@ -77,7 +77,7 @@ A környezeti mérőszámok legnagyobb módszertani kockázata, hogy a kutató a
 A nyilvántartás hiányosságainak hatását is mérem: a gépek egy részét -- 20, illetve 50 százalékát -- véletlenszerűen eltávolítom a nyilvántartásból, és megvizsgálom, mennyit romlik a rangsor. A semleges értékek miatt a rangsor várhatóan fokozatosan közelít a kockázatalapú pontozáséhoz, de nem lesz annál rosszabb.
 
 \subsubsection{A magyarázó agent értékelése}
-A magyarázó agent nem befolyásolja a sorrendet, ezért külön értékelem. Három mennyiséget mérek: hány magyarázat felel meg elsőre az ellenőrzésnek, hányszor kell a sablonalapú tartalékot használni, és mennyi a magyarázat elkészítésének átlagos ideje csoportonként. Ezen felül véletlenszerűen kiválasztott csoportok magyarázatait magam is átnézem, és rögzítem, hogy a szöveg helytálló, teljes és az elemző számára hasznos-e. Ez utóbbi szubjektív értékelés, ezért csak kiegészítő jellegű.
+A magyarázó agent nem befolyásolja a sorrendet, ezért külön értékelem. Három mennyiséget mérek: hány magyarázat felel meg elsőre az ellenőrzésnek, hányszor kell a sablonalapú tartalékot használni, és mennyi a magyarázat elkészítésének átlagos ideje csoportonként. Ezen felül véletlenszerűen kiválasztott csoportok magyarázatait magam is átnézem, és rögzítem, hogy a szöveg helytálló, teljes és az elemző számára hasznos-e. Ez utóbbi szubjektív értékelés, ezért csak kiegészítő jellegű. A tervezett méréseket \az{\ref{tab:meresek}}. táblázat foglalja össze.
 
 \begin{table}[H]
     \centering
