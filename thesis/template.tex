@@ -100,8 +100,6 @@
 \addbibresource{references.bib}
 % az útmutató 1. mellékletének szóhasználata: „URL”, „utoljára megtekintve”
 \DefineBibliographyStrings{magyar}{url={URL}, urlseen={utoljára megtekintve}}
-% a cikkszám (eid) magyarul, minden biblatex-változatban egyformán (a MiKTeX-ben eddig „artno 42”)
-\DeclareFieldFormat{eid}{cikkszám:~#1}
 % a hosszú URL-ek bárhol törhetők legyenek, ne lógjanak ki a margóból
 \setcounter{biburlnumpenalty}{9000}
 \setcounter{biburllcpenalty}{7000}
@@ -112,6 +110,9 @@
 % a megtekintés dátuma URL nélkül (csak DOI) is szóközzel kövesse az előző adatot, ne „. (” alakban
 \renewbibmacro*{url+urldate}{\usebibmacro{url}\iffieldundef{urlyear}{}{\setunit{\addspace}\usebibmacro{urldate}}}
 \appto\biburlsetup{\Urlmuskip=0mu plus 0.2mu\relax}
+
+% sortördelés: ha egy sor csak kilógással fér el, inkább kissé nagyobb szóközöket kap
+\setlength{\emergencystretch}{1.5em}
 
 % bekezdés behúzása
 \setlength{\parindent}{5 mm}
