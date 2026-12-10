@@ -1,0 +1,61 @@
+% Az AIT-ADS adathalmaz tesztkörnyezete és riasztásai (6.1. alfejezet). Fordítás: pdflatex aitads.tex
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\definecolor{det}{HTML}{1D294D}
+\definecolor{detbg}{HTML}{E6ECF7}
+\definecolor{red}{HTML}{9B2C2C}
+\definecolor{redbg}{HTML}{FDE8E8}
+\definecolor{llm}{HTML}{B7791F}
+\definecolor{llmbg}{HTML}{FEEFCF}
+\definecolor{dat}{HTML}{4A5568}
+\definecolor{datbg}{HTML}{F3F4F7}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  host/.style={draw=det, fill=white, thick, rounded corners=1.5pt, minimum width=30mm,
+               minimum height=9mm, align=center},
+  att/.style={host, draw=red, fill=redbg},
+  mon/.style={host, fill=detbg},
+  zone/.style={draw=dat, thick, rounded corners=4pt, fill=datbg, inner sep=3.5mm},
+  zlabel/.style={font=\footnotesize\bfseries, text=dat, anchor=north west},
+  net/.style={thick, draw=det},
+  ev/.style={-{Stealth[length=2mm]}, thick, draw=llm},
+]
+% hálózati zónák (felső sor)
+\node[att] (kali) at (0,-7mm) {Támadó\\ többlépéses támadás};
+\node[host] (srv) at (54mm,-7mm) {Kiszolgálók\\ pl. webkiszolgáló};
+\node[host] (ws1) at (108mm,0) {Felhasználói gépek};
+\node[host] (usr) at (108mm,-14mm) {Szimulált felhasználók\\ napi munka};
+% érzékelők és adat
+\node[host, dashed] (am) at (0,-38mm) {AMiner\\ (nem használom)};
+\node[mon] (sur) at (54mm,-38mm) {Suricata\\ hálózati riasztások};
+\node[mon] (wz) at (108mm,-38mm) {Wazuh\\ gépi riasztások};
+\node[host, draw=llm, fill=llmbg, text width=134mm] (ds) at (54mm,-56mm)
+  {\textbf{8 forgatókönyv}, eltérő beállításokkal: fox, harrison, russellmitchell, santos, shaw,
+   wardbeck, wheeler, wilson\\ címke: a támadási lépések kezdő- és záróideje (időszak-alapú)};
+% zónák
+\begin{scope}[on background layer]
+\path (0,0) coordinate (ft) (0,-14mm) coordinate (fb);
+\node[zone, fit=(kali)(ft)(fb), inner ysep=5.5mm] (zi) {};
+\node[zone, fit=(srv)(ft -| srv)(fb -| srv), inner ysep=5.5mm] (zd) {};
+\node[zone, fit=(ws1)(usr), inner ysep=5.5mm] (zb) {};
+\node[zone, fit=(sur)(wz)(am), inner ysep=5.5mm, fill=detbg!40] (zm) {};
+\end{scope}
+\node[zlabel] at (zi.north west) {Internet (szimulált)};
+\node[zlabel] at (zd.north west) {Határvédelmi zóna};
+\node[zlabel] at (zb.north west) {Belső hálózat};
+\node[zlabel] at (zm.north west) {Érzékelők};
+% kapcsolatok
+\draw[net] (zi.east |- kali) -- node[above, font=\scriptsize]{tűzfal} (zd.west |- srv);
+\draw[net] (zd.east |- srv) -- node[above, font=\scriptsize]{tűzfal} (zb.west |- srv);
+\draw[ev] (sur) -- (ds.north -| sur);
+\draw[ev] (wz) -- (ds.north -| wz);
+% támadási lánc
+\node[font=\scriptsize, text=red, anchor=south west] at ($(zi.north west)+(0,4mm)$)
+  {felderítés $\rightarrow$ webalkalmazás elleni támadás $\rightarrow$ jelszótörés
+   $\rightarrow$ távoli parancsfuttatás $\rightarrow$ jogosultságszerzés};
+\end{tikzpicture}
+\end{document}
