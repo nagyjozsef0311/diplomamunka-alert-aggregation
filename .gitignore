@@ -32,6 +32,7 @@ Thumbs.db
 # Személyes adatot tartalmazó előlapok (D15) – csak Overleafben és helyben
 thesis/includes/FELADATLAP.pdf
 thesis/includes/BELSO-BORITOLAP_DM.pdf
+thesis/includes/HALLGATOI_NYILATKOZAT_DM2_signed.pdf
 
 # LaTeX fordítási melléktermékek
 thesis/*.aux

@@ -15,7 +15,7 @@ A választáshoz öt követelményt fogalmaztam meg. A rendszernek tanítóadat 
         \hline
         \textbf{Módszercsalád} & \textbf{Tanítás nélkül} & \textbf{Megismé\-telhető} & \textbf{Környe\-zet} & \textbf{Nem szűr} & \textbf{Követhető indok} \\ \hline
         Súlyosság szerint & igen & igen & nem & igen & igen \\ \hline
-        Többszempontú (\ac{AHP}, fuzzy) & igen & igen & igen & igen & igen, de régi adaton mérve \\ \hline
+        Többszempontú (\ac{AHP}) & igen & igen & igen & igen & igen, de régi adaton mérve \\ \hline
         Környezet és ellenőrzés & igen & igen & igen & nem & igen \\ \hline
         Kockázatalapú pontozás & igen & igen & nem & igen & igen \\ \hline
         Tanuló, származáskövető & nem & részben & részben & igen & nehezen \\ \hline
@@ -33,7 +33,7 @@ Az átvett pontszám öt részből áll, amelyek mindegyike egy-egy feltevést f
 Fontos megjegyezni, hogy Uetz és szerzőtársai a gépekre vagy felhasználókra vonatkozó módosító tényezőket szándékosan kihagyták a vizsgálatból, mert azok megadása szerintük nagyrészt szubjektív, és torzíthatja az eredményt, ha a kutató ismeri az adathalmazban szereplő támadásokat~\cite{uetz2026rba}. A dolgozat éppen ezt a kihagyott területet vizsgálja, ezért a torzítás elleni védekezést a mérőszámok definíciójába is beépítettem, a mérési tervben pedig ellenpróbával ellenőrzöm (\ref{sec:ertekeles}.~fejezet).
 
 \subsubsection{A gép fontossága}
-A gép fontossága azt fejezi ki, mekkora kárt okozna a szervezetnek, ha az adott gépet sikeres támadás érné. Ezt a szempontot már a korai, küldetésre gyakorolt hatást vizsgáló rangsorolók is használták~\cite{porras2002}, és a páros összehasonlításra épülő kockázati indexek egyik fő összetevője~\cite{anuar2012}. A fontosságot ötfokú skálán adom meg, és a $g_i = (k_i - 1)/4$ képlettel alakítom 0 és 1 közötti értékké, ahol $k_i$ az $i$-edik riasztás által érintett gép fokozata.
+A gép fontossága azt fejezi ki, mekkora kárt okozna a szervezetnek, ha az adott gépet sikeres támadás érné. Vagyis a gép fontossága nagyban függ az azt támogató kritikus üzleti folyamatoktól. Ezt a szempontot már a korai, küldetésre gyakorolt hatást vizsgáló rangsorolók is használták~\cite{porras2002}, és a páros összehasonlításra épülő kockázati indexek egyik fő összetevője~\cite{anuar2012}. A fontosságot ötfokú skálán adom meg, és a $g_i = (k_i - 1)/4$ képlettel alakítom 0 és 1 közötti értékké, ahol $k_i$ az $i$-edik riasztás által érintett gép fokozata.
 
 A fokozatot nem gépenként, egyedi mérlegelés alapján határozom meg, hanem a gép szerepéből és hálózati helyéből, előre rögzített szabályok szerint (\ref{tab:fontossag}.~táblázat). Ennek két oka van. Egyrészt így a besorolás megismételhető, és egy másik szervezet is alkalmazhatja a saját nyilvántartására. Másrészt a szabályok a gépek szerepéből, és nem a támadások ismeretéből indulnak ki, ami csökkenti a torzítás veszélyét. Ha egy gép nem szerepel a nyilvántartásban, a fontossága a semleges $g_i = 0{,}5$ értéket kapja, így a hiányos nyilvántartás sem előre, sem hátra nem sorolja a riasztást.
 
@@ -87,7 +87,7 @@ Az $i$-edik riasztás végső pontszáma a négy mérőszám súlyozott összege
 \end{equation}
 A súlyozott összeg mellett két érv szól. Egyrészt átlátható: az elemző minden riasztásnál látja, melyik összetevő mennyivel járult hozzá a pontszámhoz. Másrészt egyik összetevő sem tudja egyedül lenullázni a pontszámot, ami a szűrés elkerülésének feltétele. Szorzatos összevonásnál -- amilyet a gyártói megvalósítások kockázati módosítói alkalmaznak -- egy alacsony környezeti érték a riasztás teljes pontszámát elnyomhatná.
 
-A súlyokat páros összehasonlítással (\ac{AHP}) határozom meg~\cite{saaty1990}. A módszerben a szakértő minden szempontpárról megmondja, melyik fontosabb és mennyivel, egy 1-től 9-ig terjedő skálán, ahol az 1 az egyenlő, a 9 a sokkal nagyobb fontosságot jelenti. Az ítéletekből egy négyszer négyes mátrix áll elő, amelynek fő sajátvektora adja a súlyokat. Az ítéletek következetességét a következetességi aránnyal ellenőrzöm:
+A súlyokat páros összehasonlítással (\ac{AHP}) határozom meg~\cite{saaty1990}. A módszerben a szakértő minden szempontpárról megmondja, melyik fontosabb és mennyivel, egy 1-től 9-ig terjedő skálán (\ref{tab:ahp-skala}.~táblázat), ahol az 1 az egyenlő, a 9 a sokkal nagyobb fontosságot jelenti. Az ítéletekből egy négyszer négyes mátrix áll elő, amelynek fő sajátvektora adja a súlyokat. Az ítéletek következetességét a következetességi aránnyal ellenőrzöm:
 \begin{equation}
     CI = \frac{\lambda_{\max} - n}{n - 1}, \qquad CR = \frac{CI}{RI},
     \label{eq:cr}
@@ -110,7 +110,7 @@ Az összetartozó riasztások csoportjának pontszáma a csoport legmagasabb pon
         3 & valamivel fontosabb \\ \hline
         5 & lényegesen fontosabb \\ \hline
         7 & sokkal fontosabb \\ \hline
-        9 & rendkívül fontosabb \\ \hline
+        9 & rendkívül fontos \\ \hline
         2, 4, 6, 8 & köztes értékek; a fordított viszonyt a reciprok fejezi ki (például $1/3$) \\ \hline
     \end{tabular}
 \end{table}
