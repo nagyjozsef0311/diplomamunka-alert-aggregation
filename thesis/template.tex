@@ -10,6 +10,8 @@
 \usepackage{pdfpages}
 \usepackage{caption}
 \usepackage[colorlinks=false, pdfborder={0 0 0}, linkcolor=black, unicode]{hyperref}
+\hypersetup{pdftitle={Agent-alapú, metrika-vezérelt IDS riasztásaggregáció SOC környezetben},
+  pdfauthor={Nagy József}, pdflang={hu-HU}}
 \usepackage{mathtools}
 \usepackage{relsize}
 \usepackage{amsmath}
@@ -35,9 +37,9 @@
 \dottedcontents{subsubsection}[5em]{}{3em}{1pc}
 
 % fejezet cím formázás: 14 pontos betűméret, nagybetűs
-% fejezetcím 14 pont, nagybetűs, a lap tetején; a szerző döntése szerint balra igazítva (D18;
-% az útmutató 2.3 középre igazítást ír – középre: \filright helyett \filcenter)
-\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\mdseries\filright\MakeUppercase}{\thesection}{1em}{}
+% fejezetcím 14 pont, nagybetűs, középre igazítva, a lap tetején (útmutató 2.3; D18 felülírva a
+% DM II. leadás előtti formai ellenőrzéskor)
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\mdseries\filcenter\MakeUppercase}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\fontsize{12}{12}\bfseries}{\thesubsection}{1em}{}
 \titleformat{\subsubsection}{\normalfont\fontsize{12}{12}\bfseries}{\thesubsubsection}{1em}{}
 
@@ -67,8 +69,10 @@
 \usepackage{setspace}
 \onehalfspacing
 
-% times new roman betűtípus
-\usepackage{times}
+% Times New Roman betűtípus: a TeX Gyre Termes a Times teljes, közép-európai változata; a régi
+% times csomag az ő és ű betűt két jelből rakta össze, ezért a PDF szövege (keresés, másolás,
+% plágiumkereső) „m˝uködik” alakban látta őket
+\usepackage{tgtermes}
 
 % ábra és táblázat számozás beállítása fejezetenként
 \setcounter{figure}{0}
@@ -96,6 +100,8 @@
 \addbibresource{references.bib}
 % az útmutató 1. mellékletének szóhasználata: „URL”, „utoljára megtekintve”
 \DefineBibliographyStrings{magyar}{url={URL}, urlseen={utoljára megtekintve}}
+% a cikkszám (eid) magyarul, minden biblatex-változatban egyformán (a MiKTeX-ben eddig „artno 42”)
+\DeclareFieldFormat{eid}{cikkszám:~#1}
 % a hosszú URL-ek bárhol törhetők legyenek, ne lógjanak ki a margóból
 \setcounter{biburlnumpenalty}{9000}
 \setcounter{biburllcpenalty}{7000}
